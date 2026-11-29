@@ -1,0 +1,482 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
+<!DOCTYPE html>  <html lang="bn">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>TaskEarn - Complete Tasks & Earn</title>  
+    <style>  
+        * {  
+            box-sizing: border-box;  
+            margin: 0;  
+            padding: 0;  
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+        }  
+        body {  
+            background-color: #f0f2f5;  
+            display: flex;  
+            justify-content: center;  
+        }  
+        .app-container {  
+            width: 100%;  
+            max-width: 420px;  
+            min-height: 100vh;  
+            background: #ffffff;  
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);  
+            display: flex;  
+            flex-direction: column;  
+            position: relative;  
+            padding-bottom: 75px;  
+        }  
+        header {  
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);  
+            color: white;  
+            padding: 24px 20px;  
+            border-bottom-left-radius: 25px;  
+            border-bottom-right-radius: 25px;  
+            text-align: center;  
+        }  
+        .ceo-badge {  
+            font-size: 12px;  
+            background: rgba(255,255,255,0.18);  
+            padding: 4px 12px;  
+            border-radius: 999px;  
+            display: inline-block;  
+            margin-bottom: 10px;  
+            font-weight: 600;  
+        }  
+        .balance-title {  
+            font-size: 14px;  
+            opacity: 0.9;  
+        }  
+        .balance-amount {  
+            font-size: 36px;  
+            font-weight: bold;  
+            margin: 6px 0;  
+        }  
+        .currency-sub {  
+            font-size: 13px;  
+            background: rgba(255,255,255,0.2);  
+            padding: 4px 12px;  
+            border-radius: 20px;  
+            display: inline-block;  
+        }  
+        .section {  
+            display: none;  
+            padding: 20px;  
+            animation: fadeIn 0.3s ease;  
+        }  
+        .section.active {  
+            display: block;  
+        }  
+        @keyframes fadeIn {  
+            from { opacity: 0; transform: translateY(5px); }  
+            to { opacity: 1; transform: translateY(0); }  
+        }  
+        h2 {  
+            font-size: 18px;  
+            color: #1f2937;  
+            margin-bottom: 14px;  
+        }  
+        h3 {  
+            font-size: 15px;  
+            color: #1f2937;  
+            margin: 16px 0 10px;  
+        }  
+        .card {  
+            background: #f9fafb;  
+            border: 1px solid #e5e7eb;  
+            border-radius: 14px;  
+            padding: 14px;  
+            margin-bottom: 12px;  
+        }  
+        .task-row {  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            gap: 10px;  
+        }  
+        .task-title {  
+            font-weight: 600;  
+            color: #111827;  
+            font-size: 14px;  
+        }  
+        .task-reward {  
+            font-size: 12px;  
+            color: #059669;  
+            font-weight: 600;  
+            margin-top: 3px;  
+        }  
+        .btn {  
+            background: #4f46e5;  
+            color: #fff;  
+            border: none;  
+            padding: 9px 14px;  
+            border-radius: 10px;  
+            font-size: 13px;  
+            font-weight: 600;  
+            cursor: pointer;  
+            text-decoration: none;  
+            display: inline-block;  
+        }  
+        .btn:hover {  
+            background: #4338ca;  
+        }  
+        .btn-green {  
+            background: #059669;  
+        }  
+        .btn-green:hover {  
+            background: #047857;  
+        }  
+        .btn-danger {  
+            background: #dc2626;  
+            padding: 6px 10px;  
+            font-size: 12px;  
+        }  
+        .btn-danger:hover {  
+            background: #b91c1c;  
+        }  
+        .form-group {  
+            margin-bottom: 10px;  
+        }  
+        label {  
+            display: block;  
+            font-size: 12px;  
+            color: #374151;  
+            margin-bottom: 4px;  
+            font-weight: 600;  
+        }  
+        input, select {  
+            width: 100%;  
+            padding: 9px 12px;  
+            border: 1px solid #d1d5db;  
+            border-radius: 10px;  
+            font-size: 13px;  
+            background: #fff;  
+        }  
+        .list-item {  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            background: #ffffff;  
+            border: 1px solid #e5e7eb;  
+            padding: 10px 12px;  
+            border-radius: 10px;  
+            margin-bottom: 8px;  
+            gap: 8px;  
+        }  
+        .item-meta {  
+            font-size: 12px;  
+            color: #6b7280;  
+        }  
+        .helpline-box {  
+            background: #eef2ff;  
+            border: 1px solid #c7d2fe;  
+            border-radius: 14px;  
+            padding: 14px;  
+            margin-bottom: 14px;  
+        }  
+        .bottom-nav {  
+            position: fixed;  
+            bottom: 0;  
+            width: 100%;  
+            max-width: 420px;  
+            background: #ffffff;  
+            border-top: 1px solid #e5e7eb;  
+            display: flex;  
+            justify-content: space-around;  
+            padding: 10px 0;  
+            z-index: 10;  
+        }  
+        .nav-btn {  
+            background: none;  
+            border: none;  
+            font-size: 12px;  
+            font-weight: 600;  
+            color: #6b7280;  
+            cursor: pointer;  
+            display: flex;  
+            flex-direction: column;  
+            align-items: center;  
+            gap: 3px;  
+        }  
+        .nav-btn.active {  
+            color: #4f46e5;  
+        }  
+    </style>  
+</head>  
+<body>  
+<div class="app-container">  
+    <header>  
+        <div class="ceo-badge">CEO: MD ANIK HASAN</div>  
+        <div class="balance-title">বর্তমান ব্যালেন্স</div>  
+        <div class="balance-amount" id="balance">৳0.00</div>  
+        <div class="currency-sub">TaskEarn Official App</div>  
+    </header>  <!-- Tasks Section -->  
+<section id="tasks" class="section active">  
+    <h2>দৈনিক টাস্কসমূহ</h2>  
+
+    <div class="card task-row">  
+        <div>  
+            <div class="task-title">অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন করুন</div>  
+            <div class="task-reward">পুরস্কার: ৳10.00</div>  
+        </div>  
+        <button class="btn btn-green" onclick="completeTask(10)">সম্পন্ন</button>  
+    </div>  
+
+    <div class="card task-row">  
+        <div>  
+            <div class="task-title">হেল্পলাইন পেজ ভিজিট ও চেক করুন</div>  
+            <div class="task-reward">পুরস্কার: ৳5.00</div>  
+        </div>  
+        <a class="btn" href="https://t.me/SelfAdminAnik" target="_blank" onclick="completeTask(5)">ওপেন</a>  
+    </div>  
+</section>  
+
+<!-- Help Center, Support Agents & Admins Section -->  
+<section id="manage" class="section">  
+    <h2>হেল্প সেন্টার ও অ্যাডমিন প্যানেল</h2>  
+
+    <div class="helpline-box">  
+        <div class="task-title">অফিসিয়াল হেল্পলাইন যোগাযোগ</div>  
+        <div class="item-meta" style="margin: 4px 0 8px;">সরাসরি সাপোর্টের জন্য টেলিগ্রামে মেসেজ দিন:</div>  
+        <a class="btn" href="https://t.me/SelfAdminAnik" target="_blank">t.me/SelfAdminAnik</a>  
+    </div>  
+
+    <!-- Add Admin -->  
+    <div class="card">  
+        <h3>নতুন অ্যাডমিন যুক্ত করুন</h3>  
+        <div class="form-group">  
+            <label for="adminName">অ্যাডমিনের নাম</label>  
+            <input type="text" id="adminName" placeholder="যেমন: Rakib Hasan">  
+        </div>  
+        <div class="form-group">  
+            <label for="adminContact">টেলিগ্রাম / ইউজারনেম বা ফোন</label>  
+            <input type="text" id="adminContact" placeholder="যেমন: @rakib_admin">  
+        </div>  
+        <div class="form-group">  
+            <label for="adminRole">পদবি / দায়িত্ব</label>  
+            <select id="adminRole">  
+                <option value="Super Admin">Super Admin</option>  
+                <option value="Task Moderator">Task Moderator</option>  
+                <option value="Payment Admin">Payment Admin</option>  
+            </select>  
+        </div>  
+        <button class="btn" onclick="addAdmin()">+ অ্যাডমিন যুক্ত করুন</button>  
+    </div>  
+
+    <div id="adminList"></div>  
+
+    <!-- Add Help Center Support Agent -->  
+    <div class="card">  
+        <h3>হেল্প সেন্টার সেবাকারী (Support Agent) যুক্ত করুন</h3>  
+        <div class="form-group">  
+            <label for="agentName">সেবাকারীর নাম</label>  
+            <input type="text" id="agentName" placeholder="যেমন: Sumaiya Akter">  
+        </div>  
+        <div class="form-group">  
+            <label for="agentLink">যোগাযোগের লিংক বা নম্বর (t.me/... বা ফোন)</label>  
+            <input type="text" id="agentLink" placeholder="যেমন: https://t.me/sumaiya_help">  
+        </div>  
+        <div class="form-group">  
+            <label for="agentShift">সেবার সময় / বিভাগ</label>  
+            <input type="text" id="agentShift" placeholder="যেমন: সকাল ১০টা - রাত ১০টা (লাইভ সাপোর্ট)">  
+        </div>  
+        <button class="btn btn-green" onclick="addAgent()">+ সেবাকারী যুক্ত করুন</button>  
+    </div>  
+
+    <div id="agentList"></div>  
+</section>  
+
+<!-- CEO & Info Section -->  
+<section id="ceo" class="section">  
+    <h2>প্রতিষ্ঠান ও CEO তথ্য</h2>  
+    <div class="card">  
+        <div class="task-title">CEO</div>  
+        <div class="item-meta" style="font-size: 14px; color: #111827; margin-top: 4px;">MD ANIK HASAN</div>  
+    </div>  
+    <div class="card">  
+        <div class="task-title">অফিসিয়াল হেল্পলাইন</div>  
+        <div class="item-meta" style="margin-top: 4px;">  
+            <a href="https://t.me/SelfAdminAnik" target="_blank">t.me/SelfAdminAnik</a>  
+        </div>  
+    </div>  
+</section>  
+
+<nav class="bottom-nav">  
+    <button class="nav-btn active" onclick="showSection('tasks', this)">  
+        <span>টাস্ক</span>  
+    </button>  
+    <button class="nav-btn" onclick="showSection('manage', this)">  
+        <span>অ্যাডমিন ও হেল্প</span>  
+    </button>  
+    <button class="nav-btn" onclick="showSection('ceo', this)">  
+        <span>CEO</span>  
+    </button>  
+</nav>
+
+</div>  <script>  
+    let balance = parseFloat(localStorage.getItem('taskearn_balance') || '0');  
+    let admins = JSON.parse(localStorage.getItem('taskearn_admins') || '[]');  
+    let agents = JSON.parse(localStorage.getItem('taskearn_agents') || '[]');  
+  
+    if (agents.length === 0) {  
+        agents = [  
+            {  
+                name: 'Main Helpline Desk',  
+                link: 'https://t.me/SelfAdminAnik',  
+                shift: '২৪/৭ অফিসিয়াল সাপোর্ট (CEO: MD ANIK HASAN)'  
+            }  
+        ];  
+        localStorage.setItem('taskearn_agents', JSON.stringify(agents));  
+    }  
+  
+    function updateBalanceUI() {  
+        document.getElementById('balance').textContent = '৳' + balance.toFixed(2);  
+        localStorage.setItem('taskearn_balance', balance.toString());  
+    }  
+  
+    function completeTask(amount) {  
+        balance += amount;  
+        updateBalanceUI();  
+        alert('অভিনন্দন! আপনার ব্যালেন্সে ৳' + amount.toFixed(2) + ' যুক্ত হয়েছে।');  
+    }  
+  
+    function showSection(id, btn) {  
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));  
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));  
+        document.getElementById(id).classList.add('active');  
+        if (btn) btn.classList.add('active');  
+    }  
+  
+    function renderAdmins() {  
+        const container = document.getElementById('adminList');  
+        if (admins.length === 0) {  
+            container.innerHTML = '<div class="card item-meta">এখনো কোনো অতিরিক্ত অ্যাডমিন যুক্ত করা হয়নি।</div>';  
+            return;  
+        }  
+        container.innerHTML = '<h3>বর্তমান অ্যাডমিন তালিকা</h3>' + admins.map((a, idx) => `  
+            <div class="list-item">  
+                <div>  
+                    <div class="task-title">${escapeHtml(a.name)} <span class="item-meta">(${escapeHtml(a.role)})</span></div>  
+                    <div class="item-meta">${escapeHtml(a.contact)}</div>  
+                </div>  
+                <button class="btn btn-danger" onclick="removeAdmin(${idx})">মুছুন</button>  
+            </div>  
+        `).join('');  
+    }  
+  
+    function addAdmin() {  
+        const name = document.getElementById('adminName').value.trim();  
+        const contact = document.getElementById('adminContact').value.trim();  
+        const role = document.getElementById('adminRole').value;  
+        if (!name || !contact) {  
+            alert('দয়া করে অ্যাডমিনের নাম ও যোগাযোগের তথ্য দিন।');  
+            return;  
+        }  
+        admins.push({ name, contact, role });  
+        localStorage.setItem('taskearn_admins', JSON.stringify(admins));  
+        document.getElementById('adminName').value = '';  
+        document.getElementById('adminContact').value = '';  
+        renderAdmins();  
+    }  
+  
+    function removeAdmin(index) {  
+        admins.splice(index, 1);  
+        localStorage.setItem('taskearn_admins', JSON.stringify(admins));  
+        renderAdmins();  
+    }  
+  
+    function renderAgents() {  
+        const container = document.getElementById('agentList');  
+        container.innerHTML = '<h3>হেল্প সেন্টার সেবাকারীগণ</h3>' + agents.map((ag, idx) => {  
+            const safeUrl = sanitizeUrl(ag.link);  
+            return `  
+                <div class="list-item">  
+                    <div>  
+                        <div class="task-title">${escapeHtml(ag.name)}</div>  
+                        <div class="item-meta">${escapeHtml(ag.shift)}</div>  
+                        ${safeUrl ? `<a href="${safeUrl}" target="_blank" style="font-size:12px;color:#4f46e5;">যোগাযোগ করুন</a>` : `<span class="item-meta">${escapeHtml(ag.link)}</span>`}  
+                    </div>  
+                    ${idx === 0 ? '' : `<button class="btn btn-danger" onclick="removeAgent(${idx})">মুছুন</button>`}  
+                </div>  
+            `;  
+        }).join('');  
+    }  
+  
+    function addAgent() {  
+        const name = document.getElementById('agentName').value.trim();  
+        const link = document.getElementById('agentLink').value.trim();  
+        const shift = document.getElementById('agentShift').value.trim() || 'সাপোর্ট টিম';  
+        if (!name || !link) {  
+            alert('দয়া করে সেবাকারীর নাম ও লিংক/নম্বর দিন।');  
+            return;  
+        }  
+        agents.push({ name, link, shift });  
+        localStorage.setItem('taskearn_agents', JSON.stringify(agents));  
+        document.getElementById('agentName').value = '';  
+        document.getElementById('agentLink').value = '';  
+        document.getElementById('agentShift').value = '';  
+        renderAgents();  
+    }  
+  
+    function removeAgent(index) {  
+        agents.splice(index, 1);  
+        localStorage.setItem('taskearn_agents', JSON.stringify(agents));  
+        renderAgents();  
+    }  
+  
+    function escapeHtml(str) {  
+        return String(str)  
+            .replace(/&/g, '&amp;')  
+            .replace(/</g, '&lt;')  
+            .replace(/>/g, '&gt;')  
+            .replace(/"/g, '&quot;');  
+    }  
+  
+    function sanitizeUrl(url) {  
+        if (!url) return '';  
+        if (/^https?:\/\//i.test(url)) return url;  
+        if (/^t\.me\//i.test(url)) return 'https://' + url;  
+        return '';  
+    }  
+  
+    updateBalanceUI();  
+    renderAdmins();  
+    renderAgents();  
+</script>  </body>  
+</html>
